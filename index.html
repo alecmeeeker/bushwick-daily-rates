@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brooklyn New Media — A media agency. Flagship: Bushwick Daily.</title>
+<meta name="description" content="Brooklyn New Media plans and runs advertising campaigns on the back of Bushwick Daily, the North Brooklyn newsroom readers have trusted since 2008. 100,000+ readers a month. Published rate card. sales@bushwickdaily.com">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#050505;
+  --bg:#0a0a0a;
+  --surface:#111111;
+  --surface-2:#1a1a1a;
+  --border:#2a2a2a;
+  --ink:#f5f5f5;
+  --ink-2:#a1a1a1;
+  --muted:#6b6b6b;
+  --gold:#f5ab07;
+  --gold-light:#ffc836;
+  --gold-pale:#fcdb87;
+  --gold-dark:#c58a00;
+  --display:'Space Grotesk',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --body:'Space Grotesk',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --ui:'Space Grotesk',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --maxw:1180px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:18px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3,h4{margin:0;font-family:var(--display);font-weight:700;line-height:1.04;letter-spacing:-0.02em;}
+p{margin:0;}
+ol,ul{margin:0;}
+::selection{background:var(--gold);color:#0a0a0a;}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px;}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+.tnum{font-variant-numeric:tabular-nums;}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6em;
+  font-family:var(--ui);font-weight:600;font-size:.82rem;
+  text-transform:uppercase;letter-spacing:.12em;
+  padding:1em 1.7em;border:1px solid transparent;border-radius:2px;
+  cursor:pointer;white-space:nowrap;
+  transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease);
+}
+.btn--gold{background:var(--gold);color:#0a0a0a;}
+.btn--gold:hover{background:linear-gradient(135deg,var(--gold-light),var(--gold-dark));transform:translateY(-2px);}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--border);}
+.btn--ghost:hover{border-color:var(--gold);color:var(--gold-light);}
+.btn--ink{background:#0a0a0a;color:var(--gold-light);}
+.btn--ink:hover{background:#000;transform:translateY(-2px);}
+.btn--outline-ink{background:transparent;color:#0a0a0a;border-color:#0a0a0a;}
+.btn--outline-ink:hover{background:#0a0a0a;color:var(--gold-light);transform:translateY(-2px);}
+.btn--sm{padding:.7em 1.15em;font-size:.74rem;letter-spacing:.1em;}
+.textlink{
+  font-family:var(--ui);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;
+  color:var(--ink);display:inline-flex;align-items:center;gap:.55em;padding:.4em 0;position:relative;
+}
+.textlink::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);}
+.textlink:hover{color:var(--gold-light);}
+.textlink:hover::after{transform:scaleX(1);}
+.textlink .arr{transition:transform .25s var(--ease);}
+.textlink:hover .arr{transform:translateX(4px);}
+
+/* ---------- folio strip (static, evergreen) ---------- */
+.folio{background:var(--void);border-bottom:1px solid var(--border);}
+.folio__inner{
+  max-width:var(--maxw);margin:0 auto;padding:9px 24px;
+  font-family:var(--ui);font-size:.66rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-2);
+  display:flex;align-items:center;flex-wrap:wrap;gap:.55em 1.1em;
+}
+.folio__sep{color:var(--gold);font-weight:700;}
+.folio a{color:var(--gold-light);}
+.folio a:hover{color:var(--ink);}
+
+/* ---------- masthead nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:60;
+  background:rgba(10,10,10,.9);
+  -webkit-backdrop-filter:saturate(150%) blur(12px);
+  backdrop-filter:saturate(150%) blur(12px);
+  border-bottom:1px solid var(--border);
+  transition:border-color .35s var(--ease),background .35s var(--ease);
+}
+.nav.scrolled{background:rgba(7,7,7,.95);border-bottom-color:rgba(245,171,7,.5);}
+.nav__inner{max-width:var(--maxw);margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.brand{display:flex;flex-direction:column;gap:3px;line-height:1;}
+.brand__name{font-family:var(--display);font-weight:700;font-size:1.28rem;letter-spacing:-0.01em;color:var(--ink);}
+.brand__tag{display:flex;align-items:center;gap:.5em;font-family:var(--ui);font-size:.6rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+.brand__tag .sep{color:var(--gold);}
+.brand__bd{height:12px;width:auto;}
+.brand__bd path{fill:var(--ink);}
+.nav__links{display:flex;align-items:center;gap:30px;font-family:var(--ui);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;}
+.nav__links a{color:var(--ink-2);position:relative;padding:6px 0;transition:color .2s var(--ease);}
+.nav__links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease);}
+.nav__links a:hover{color:var(--ink);}
+.nav__links a:hover::after{transform:scaleX(1);}
+.nav__right{display:flex;align-items:center;gap:14px;}
+.burger{display:none;background:none;border:1px solid var(--border);border-radius:2px;padding:9px 8px;cursor:pointer;}
+.burger span{display:block;width:20px;height:1.5px;background:var(--ink);margin:4px 0;transition:.2s;}
+@media(max-width:900px){
+  .nav__links{display:none;}
+  .burger{display:block;}
+}
+@media(max-width:520px){
+  .brand__name{font-size:1.08rem;}
+  .nav__right .btn{padding:.85em 1.05em;font-size:.7rem;}
+}
+
+/* mobile drawer */
+.drawer{
+  position:fixed;inset:0;z-index:80;background:rgba(5,5,5,.98);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  opacity:0;pointer-events:none;transition:opacity .25s var(--ease);
+}
+.drawer.open{opacity:1;pointer-events:auto;}
+.drawer a{font-family:var(--display);font-size:2rem;color:var(--ink);padding:10px;}
+.drawer a:hover{color:var(--gold-light);}
+.drawer .btn{margin-top:18px;}
+.drawer__close{position:absolute;top:18px;right:22px;background:none;border:none;color:var(--ink-2);font-size:2.4rem;line-height:1;cursor:pointer;font-family:var(--ui);}
+
+/* ---------- section scaffolding ---------- */
+main section{scroll-margin-top:80px;}
+.sec{padding:clamp(72px,11vw,116px) 0;}
+.sec--rule{border-top:1px solid var(--border);}
+.kicker{display:flex;align-items:center;gap:16px;margin-bottom:26px;}
+.kicker__num{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3vw,2.3rem);color:var(--gold);line-height:1;letter-spacing:-0.02em;}
+.kicker__label{font-family:var(--ui);font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);white-space:nowrap;}
+.kicker__rule{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),rgba(245,171,7,0));}
+.sec-title{font-size:clamp(2rem,4.5vw,3.2rem);max-width:18ch;}
+.sec-title em{font-style:normal;color:var(--gold-light);font-weight:600;}
+.sec-lead{margin-top:22px;color:var(--ink-2);font-size:1.18rem;line-height:1.55;max-width:62ch;}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(56px,8vw,92px) 0 clamp(48px,7vw,80px);}
+.hero__inner{display:block;max-width:880px;}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--ui);font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);}
+.hero h1{font-size:clamp(3rem,7vw,5.5rem);font-weight:700;letter-spacing:-0.03em;}
+.hero h1 em{font-style:normal;font-weight:600;color:var(--gold-light);}
+.hero__sub{margin-top:30px;font-size:1.24rem;line-height:1.5;color:var(--ink-2);max-width:38ch;}
+.hero__actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;}
+.ticker{margin-top:46px;padding-top:24px;border-top:1px solid var(--border);}
+.ticker__label{font-family:var(--ui);font-size:.62rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.ticker__row{display:flex;flex-wrap:wrap;gap:.5em 1em;font-family:var(--ui);font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);}
+.ticker__row .sep{color:var(--gold);}
+
+/* hero reach-ledger set-piece */
+.ledger{border:1px solid var(--border);padding:clamp(22px,3vw,34px);background:var(--bg);}
+.ledger__head{display:flex;align-items:center;gap:12px;font-family:var(--ui);font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding-bottom:16px;}
+.ledger__head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),rgba(245,171,7,0));}
+.ledger__rows{list-style:none;padding:0;}
+.lrow{display:grid;grid-template-columns:1.3em 1fr;gap:0 .4em;padding:16px 0;border-top:1px solid var(--border);}
+.lrow__op{font-family:var(--ui);font-weight:700;font-size:1rem;color:var(--gold);line-height:1.3;}
+.lrow__name{font-family:var(--ui);font-weight:600;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);}
+.lrow__desc{font-family:var(--ui);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:5px;}
+.lrow__metric{font-family:var(--ui);font-size:.78rem;line-height:1.45;color:var(--ink-2);margin-top:7px;}
+.lrow__metric .sep{color:var(--gold);}
+.ledger__rule{height:2px;background:var(--gold);margin-top:6px;}
+.ledger__total{display:flex;align-items:baseline;gap:.3em;margin-top:18px;}
+.ledger__eq{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4vw,3rem);color:var(--gold);line-height:1;}
+.ledger__num{font-family:var(--display);font-weight:700;font-size:clamp(2.8rem,8vw,4.8rem);letter-spacing:-0.03em;color:var(--gold);line-height:.95;white-space:nowrap;}
+.ledger__caption{font-family:var(--ui);font-size:.64rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:14px;line-height:1.5;}
+.ledger__caption .sep{color:var(--gold);}
+@media(max-width:880px){
+  .hero__inner{grid-template-columns:1fr;}
+  .hero__sub{max-width:48ch;}
+  .ledger{max-width:560px;}
+}
+
+/* ---------- standfirst / manifesto ---------- */
+.standfirst{max-width:760px;}
+.standfirst .lede{font-family:var(--body);font-size:1.42rem;line-height:1.5;color:var(--ink);}
+.standfirst .lede:first-of-type::first-letter{
+  font-family:var(--display);font-weight:700;color:var(--gold-pale);
+  float:left;font-size:5em;line-height:.74;padding:.04em .12em 0 0;
+}
+.standfirst .lede + .lede{margin-top:26px;font-size:1.2rem;color:var(--ink-2);}
+.standfirst em{font-style:normal;color:var(--gold-light);}
+
+/* ---------- the reach (numerals-are-the-art, static) ---------- */
+.reach__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--border);}
+.reach__cell{padding:clamp(28px,4vw,44px) clamp(20px,3vw,34px) clamp(28px,4vw,40px) 0;}
+.reach__cell + .reach__cell{border-left:1px solid var(--border);padding-left:clamp(24px,3vw,40px);}
+.reach__num{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,5.5vw,4.4rem);letter-spacing:-0.03em;line-height:.92;color:var(--ink);}
+.reach__num .plus{color:var(--gold);}
+.reach__label{font-family:var(--ui);font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-top:18px;}
+.reach__sub{font-family:var(--ui);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:10px;line-height:1.5;}
+.reach__sub .sep{color:var(--gold);}
+.reach__caption{margin-top:38px;font-family:var(--body);font-style:normal;font-size:1.34rem;line-height:1.4;color:var(--ink);max-width:30ch;}
+.reach__quality{margin-top:30px;padding-top:24px;border-top:1px solid var(--border);font-family:var(--ui);font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:.4em 1em;}
+.reach__quality b{color:var(--ink);font-weight:600;}
+.reach__quality .sep{color:var(--gold);}
+@media(max-width:760px){
+  .reach__grid{grid-template-columns:1fr;}
+  .reach__cell{padding:28px 0;}
+  .reach__cell + .reach__cell{border-left:none;border-top:1px solid var(--border);padding-left:0;}
+}
+
+/* ---------- the model (CORE / AMPLIFY / BOOST) ---------- */
+.engines{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:8px;border-top:1px solid var(--border);}
+.engine{padding:clamp(30px,3.4vw,42px) clamp(22px,2.6vw,34px) clamp(34px,4vw,46px);position:relative;}
+.engine + .engine{border-left:1px solid var(--border);}
+.engine__op{position:absolute;top:-1px;left:-1px;transform:translate(-50%,-50%);background:var(--bg);font-family:var(--ui);font-weight:700;font-size:1.1rem;color:var(--gold);width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:50%;}
+.engine__index{font-family:var(--ui);font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.engine__name{font-family:var(--display);font-weight:700;font-size:1.9rem;margin-top:14px;letter-spacing:-0.01em;}
+.engine__kind{font-family:var(--ui);font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:8px;}
+.engine__copy{margin-top:18px;color:var(--ink-2);font-size:1.02rem;line-height:1.55;}
+.engine__copy b{color:var(--ink);font-weight:600;}
+.model__close{margin-top:42px;padding-top:30px;border-top:2px solid var(--gold);font-family:var(--display);font-style:normal;font-weight:600;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.25;color:var(--ink);max-width:24ch;}
+.model__close em{color:var(--gold-light);font-style:normal;}
+@media(max-width:820px){
+  .engines{grid-template-columns:1fr;}
+  .engine + .engine{border-left:none;border-top:1px solid var(--border);}
+  .engine__op{left:50%;}
+}
+
+/* ---------- proof / track record ---------- */
+.clips{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);}
+.clip{padding:clamp(26px,3vw,38px) clamp(20px,2.4vw,30px);}
+.clip + .clip{border-left:1px solid var(--border);}
+.clip__tag{font-family:var(--ui);font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);}
+.clip__name{font-family:var(--display);font-weight:700;font-size:1.34rem;line-height:1.12;margin-top:14px;}
+.clip__desc{font-family:var(--ui);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:12px;line-height:1.5;}
+.pullquote{margin-top:48px;padding:clamp(28px,4vw,44px) 0 clamp(28px,4vw,44px) clamp(26px,4vw,40px);border-left:2px solid var(--gold);}
+.pullquote p{font-family:var(--body);font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.35;color:var(--ink);max-width:24ch;}
+.pullquote b{font-weight:600;color:var(--ink);white-space:nowrap;}
+.pullquote cite{display:block;margin-top:20px;font-family:var(--ui);font-style:normal;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+@media(max-width:820px){
+  .clips{grid-template-columns:1fr 1fr;}
+  .clip:nth-child(3),.clip:nth-child(4){border-top:1px solid var(--border);}
+  .clip:nth-child(odd){border-left:none;}
+}
+@media(max-width:480px){
+  .clips{grid-template-columns:1fr;}
+  .clip + .clip{border-left:none;border-top:1px solid var(--border);}
+}
+
+/* ---------- campaign tiers ---------- */
+.tiers-wrap{overflow-x:auto;}
+.tiers{width:100%;border-collapse:collapse;font-feature-settings:"tnum";}
+.tiers th{
+  font-family:var(--ui);font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:0 22px 16px 0;border-bottom:1px solid var(--gold);white-space:nowrap;
+}
+.tiers th.num,.tiers td.num{text-align:right;}
+.tiers tbody tr{
+  border-bottom:1px solid var(--border);
+  background-image:linear-gradient(var(--gold),var(--gold));
+  background-repeat:no-repeat;background-position:left bottom;background-size:0% 1px;
+  transition:background-size .45s var(--ease);
+}
+.tiers tbody tr:hover,.tiers tbody tr:focus-within{background-size:100% 1px;}
+.tiers td{padding:22px 22px 22px 0;vertical-align:baseline;}
+.tiers td:last-child,.tiers th:last-child{padding-right:0;}
+.t-name{font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:-0.01em;}
+.t-badge{display:inline-block;margin-left:.6em;font-family:var(--ui);font-size:.56rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#0a0a0a;background:var(--gold);padding:3px 8px;border-radius:2px;vertical-align:middle;}
+.t-fig{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,2.4vw,1.85rem);color:var(--gold);letter-spacing:-0.01em;}
+.t-engines{font-family:var(--ui);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);}
+.tiers tr.rec{background-color:var(--surface);box-shadow:inset 3px 0 0 0 var(--gold);}
+.tiers tr.rec td{padding-left:22px;}
+.tiers tr.rec td:first-child{padding-left:22px;}
+.tiers__note{margin-top:26px;font-family:var(--ui);font-size:.74rem;line-height:1.6;letter-spacing:.03em;color:var(--muted);max-width:80ch;}
+
+/* mobile: tiers -> stacked cards */
+@media(max-width:760px){
+  .tiers thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);}
+  .tiers,.tiers tbody,.tiers tr,.tiers td{display:block;width:100%;}
+  .tiers tbody tr{border:1px solid var(--border);padding:18px 18px 20px;margin-bottom:16px;background-image:none;}
+  .tiers tr.rec{box-shadow:none;border-color:var(--gold);}
+  .tiers tr.rec td,.tiers tr.rec td:first-child{padding-left:0;}
+  .tiers td{padding:0;text-align:left !important;display:flex;justify-content:space-between;align-items:baseline;gap:1em;border-top:1px solid var(--border);padding-top:11px;margin-top:11px;}
+  .tiers td:first-child{border-top:none;padding-top:0;margin-top:0;}
+  .tiers td::before{content:attr(data-label);font-family:var(--ui);font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);flex-shrink:0;}
+  .tiers td:first-child::before{content:none;}
+  .t-engines{text-align:right;}
+}
+
+/* ---------- rate card tear sheet ---------- */
+.tearsheet{background:var(--surface);border:1px solid var(--border);padding:clamp(28px,4vw,52px);}
+.rate-group{padding:clamp(26px,3vw,38px) 0;}
+.rate-group:first-child{padding-top:0;}
+.rate-group:last-child{padding-bottom:0;}
+.rate-group + .rate-group{border-top:1px solid var(--border);}
+.rate-rubric{font-family:var(--ui);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding-bottom:8px;border-bottom:1px solid var(--gold);margin-bottom:18px;}
+.rate-row{display:flex;align-items:baseline;gap:.5em;padding:11px 0;background-image:linear-gradient(var(--gold),var(--gold));background-repeat:no-repeat;background-position:left bottom;background-size:0% 1px;transition:background-size .4s var(--ease);}
+.rate-row:hover{background-size:100% 1px;}
+.rate-name{font-family:var(--body);font-size:1.06rem;color:var(--ink);flex-shrink:0;}
+.rate-spec{font-family:var(--ui);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);flex-shrink:1;}
+.rate-dots{flex:1;min-width:1.5rem;border-bottom:1px dotted #3a3a3a;transform:translateY(-.28em);}
+.rate-price{font-family:var(--display);font-weight:700;font-size:1.24rem;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.rate-unit{font-family:var(--ui);font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:.35em;}
+.tearsheet__note{margin-top:30px;font-family:var(--ui);font-size:.72rem;line-height:1.6;letter-spacing:.03em;color:var(--muted);}
+@media(max-width:560px){
+  .rate-row{flex-wrap:wrap;}
+  .rate-spec{order:3;flex-basis:100%;margin-top:2px;}
+  .rate-dots{display:none;}
+  .rate-name{flex:1;}
+}
+
+/* ---------- close / colophon (solid gold) ---------- */
+.close{background:var(--gold);color:#0a0a0a;padding:clamp(72px,11vw,120px) 0;text-align:center;}
+.close__eyebrow{font-family:var(--ui);font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:rgba(10,10,10,.62);}
+.close h2{color:#0a0a0a;font-size:clamp(2.6rem,7vw,5rem);font-weight:700;letter-spacing:-0.03em;margin-top:18px;}
+.close__sub{margin:24px auto 0;max-width:52ch;font-family:var(--body);font-style:normal;font-size:1.3rem;line-height:1.45;color:rgba(10,10,10,.8);}
+.close__actions{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;}
+.colophon{margin-top:52px;padding-top:26px;border-top:1px solid rgba(10,10,10,.28);max-width:760px;margin-left:auto;margin-right:auto;}
+.colophon__name{font-family:var(--display);font-weight:700;font-size:1.16rem;}
+.colophon__line{margin-top:12px;font-family:var(--ui);font-size:.76rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(10,10,10,.72);display:flex;flex-wrap:wrap;gap:.4em .9em;justify-content:center;}
+.colophon__line a{color:#0a0a0a;font-weight:600;border-bottom:1px solid rgba(10,10,10,.45);padding-bottom:1px;}
+.colophon__line a:hover{border-bottom-color:#0a0a0a;}
+.colophon__line .sep{color:rgba(10,10,10,.4);}
+
+/* ---------- footer ---------- */
+.footer{background:var(--void);border-top:1px solid var(--border);padding:clamp(56px,7vw,76px) 0 34px;}
+.footer__top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:44px;align-items:start;}
+.footer__bd{width:210px;max-width:60%;margin-bottom:22px;}
+.footer__bd path{fill:var(--ink);}
+.footer__bnm{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-0.01em;}
+.footer__tag{font-family:var(--ui);font-size:.64rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:8px;}
+.footer__blurb{margin-top:20px;color:var(--ink-2);font-size:1rem;line-height:1.55;max-width:40ch;}
+.footer__col h4{font-family:var(--ui);font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.footer__col a{display:block;color:var(--ink-2);font-size:.96rem;padding:6px 0;transition:color .2s var(--ease);}
+.footer__col a:hover{color:var(--gold-light);}
+.footer__bar{margin-top:48px;padding-top:24px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--ui);font-size:.7rem;letter-spacing:.06em;color:var(--muted);}
+@media(max-width:760px){.footer__top{grid-template-columns:1fr;gap:34px;}}
+
+/* ---------- reveal (one quiet motion) ---------- */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.reveal.in{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .reveal{opacity:1;transform:none;transition:none;}
+  *{animation:none !important;}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- ============ FOLIO STRIP (static, evergreen) ============ -->
+<div class="folio">
+  <div class="folio__inner">
+    <span>Brooklyn New Media</span>
+    <span class="folio__sep">·</span>
+    <span>A Media Agency</span>
+    <span class="folio__sep">·</span>
+    <span>Est. Bushwick 2008</span>
+    <span class="folio__sep">·</span>
+    <a href="mailto:sales@bushwickdaily.com">sales@bushwickdaily.com</a>
+  </div>
+</div>
+
+<!-- ============ MASTHEAD NAV (sticky) ============ -->
+<nav class="nav" id="nav" aria-label="Primary">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Brooklyn New Media — an agency, flagship Bushwick Daily">
+      <span class="brand__name">Brooklyn New Media</span>
+      <span class="brand__tag">
+        an agency <span class="sep">·</span> flagship
+        <svg class="brand__bd" viewBox="0 0 443 65" role="img" aria-label="Bushwick Daily" focusable="false">
+          <g>
+            <path d="M15.56.58h14.77c4.66,0,8.12.36,10.37,1.09s3.88,2.2,4.88,4.41c1.01,2.21.99,5.78-.06,10.7-.71,3.33-1.72,5.64-3.04,6.96-1.32,1.31-3.59,2.32-6.81,3.02,3.26.77,5.3,2.06,6.14,3.85.84,1.79.86,4.54.07,8.25l-1.12,5.28c-.82,3.85-1.86,6.7-3.14,8.55-1.27,1.85-2.94,3.12-5.01,3.8s-6.08,1.02-12.03,1.02H3.46L15.56.58ZM28.29,10.32l-2.69,12.66c.64-.02,1.13-.04,1.48-.04,1.45,0,2.45-.36,3.01-1.07.55-.71,1.18-2.76,1.9-6.13.38-1.78.48-3.03.3-3.74s-.51-1.17-1-1.35c-.49-.19-1.49-.29-3.01-.32h.01ZM23.72,31.83l-3.39,15.93c2.1-.07,3.5-.4,4.2-.98.7-.59,1.29-2.03,1.78-4.32l1.13-5.31c.52-2.44.57-3.91.17-4.43-.41-.52-1.7-.81-3.89-.88h0Z"/>
+            <path d="M84.76,1.58l-8.09,38.04c-.92,4.31-1.7,7.34-2.35,9.09s-1.87,3.54-3.64,5.38-3.89,3.23-6.36,4.18c-2.46.95-5.23,1.42-8.3,1.42-3.4,0-6.28-.56-8.64-1.69s-4-2.59-4.9-4.39c-.91-1.8-1.26-3.71-1.07-5.71s.97-6.22,2.33-12.64L50.9,1.58h14.8l-9.07,42.68c-.53,2.48-.73,4.07-.61,4.76.12.69.59,1.04,1.41,1.04.94,0,1.62-.38,2.05-1.14s.95-2.56,1.55-5.4L69.95,1.58h14.81Z"/>
+            <path d="M114.18,18.81h-13.75l.9-4.22c.42-1.97.51-3.22.27-3.76-.24-.54-.77-.81-1.59-.81-.89,0-1.64.36-2.25,1.09s-1.07,1.83-1.39,3.31c-.4,1.9-.45,3.33-.14,4.29.29.96,1.43,2.12,3.44,3.48,5.76,3.91,9.22,7.12,10.4,9.63,1.18,2.51,1.17,6.55-.01,12.13-.86,4.06-1.97,7.04-3.33,8.96s-3.53,3.53-6.53,4.83c-3,1.3-6.3,1.95-9.91,1.95-3.96,0-7.18-.75-9.66-2.25s-3.91-3.41-4.28-5.73c-.37-2.32-.11-5.61.8-9.88l.79-3.73h13.75l-1.47,6.93c-.45,2.13-.55,3.5-.29,4.11s.88.91,1.86.91,1.8-.39,2.44-1.16,1.13-1.92,1.45-3.45c.71-3.35.72-5.54.03-6.57-.72-1.03-2.66-2.75-5.83-5.17-3.16-2.44-5.22-4.21-6.18-5.31s-1.63-2.62-2-4.57c-.37-1.95-.24-4.43.41-7.45.93-4.36,2.16-7.55,3.7-9.56,1.54-2.02,3.68-3.59,6.4-4.73,2.73-1.14,5.85-1.71,9.36-1.71,3.84,0,6.99.62,9.43,1.86,2.44,1.24,3.9,2.81,4.38,4.69.48,1.89.24,5.09-.73,9.62l-.48,2.25Z"/>
+            <path d="M154.75,1.58l-12.1,56.92h-14.8l5.08-23.91h-4.43l-5.08,23.91h-14.8L120.72,1.58h14.8l-4.33,20.36h4.43l4.33-20.36h14.8Z"/>
+            <path d="M214.41,1.58l-18.69,56.92h-18.48c.17-8.74.79-18.69,1.86-29.85-1.61,4.78-5.1,14.73-10.47,29.85h-18.37l5.47-56.92h14.38l-2.66,19.86-2.57,19.2c2.66-9.94,6.79-22.96,12.39-39.06h15.37c-.15,1.66-.94,7.92-2.38,18.77l-2.97,21.66c3.77-13.78,8.01-27.25,12.72-40.43h14.4Z"/>
+            <path d="M228.13,1.58l-12.1,56.92h-14.8L213.33,1.58h14.8Z"/>
+            <path d="M259.36,26.37h-14.8l2.1-9.89c.61-2.88.83-4.67.67-5.38s-.79-1.07-1.86-1.07c-1.22,0-2.08.43-2.6,1.3-.51.87-1.08,2.74-1.69,5.62l-5.62,26.44c-.59,2.77-.81,4.57-.66,5.41s.8,1.27,1.95,1.27,1.91-.42,2.43-1.27c.52-.85,1.11-2.83,1.78-5.96l1.52-7.15h14.8l-.47,2.22c-1.25,5.89-2.56,10.07-3.91,12.53-1.36,2.46-3.65,4.62-6.9,6.48-3.24,1.85-6.95,2.78-11.12,2.78s-7.74-.79-10.22-2.36-3.88-3.74-4.2-6.52.11-6.96,1.29-12.53l3.53-16.63c.87-4.1,1.67-7.18,2.38-9.23.72-2.05,1.97-4.03,3.77-5.92,1.8-1.9,4.05-3.39,6.75-4.48,2.7-1.09,5.66-1.63,8.87-1.63,4.36,0,7.78.84,10.26,2.53,2.48,1.69,3.89,3.79,4.25,6.3.36,2.52-.03,6.43-1.16,11.74l-1.15,5.41Z"/>
+            <path d="M301.22,1.58l-13.95,25.7,2.66,31.22h-15.29l-.81-24.4-5.19,24.4h-14.8l12.1-56.92h14.8l-4.7,22.11,11.29-22.11h13.89Z"/>
+            <path d="M307.27,1.58h11.07c7.15,0,11.91.33,14.29.98,2.38.66,4.07,1.73,5.06,3.23s1.46,3.17,1.4,5.01-.67,5.46-1.81,10.85l-4.24,19.93c-1.09,5.11-2.05,8.53-2.9,10.25s-1.97,3.07-3.37,4.04-3.02,1.65-4.86,2.04-4.53.58-8.07.58h-18.67l12.1-56.92ZM320,11.32l-7.96,37.44c2.13,0,3.54-.43,4.21-1.28.67-.86,1.41-3.18,2.22-6.98l4.7-22.11c.55-2.58.82-4.23.81-4.96,0-.73-.27-1.26-.78-1.6s-1.58-.51-3.2-.51Z"/>
+            <path d="M367.65,1.58l-3.63,56.92h-15.13l1.38-10.23h-5.29l-3.06,10.23h-15.3L346.26,1.58h21.39ZM352.02,38.18c.62-6.45,1.56-14.42,2.83-23.91-3.82,10.9-6.47,18.87-7.92,23.91h5.09Z"/>
+            <path d="M390.43,1.58l-12.1,56.92h-14.8l12.1-56.92h14.8Z"/>
+            <path d="M408.17,1.58l-9.68,45.53h9l-2.42,11.39h-23.8l12.1-56.92h14.8Z"/>
+            <path d="M442.61,1.58l-18.51,36.32-4.38,20.6h-13.71l4.38-20.6-2.69-36.32h13.6c-.24,11.11-.63,18.59-1.17,22.43,2.11-6.07,5.07-13.55,8.89-22.43h13.6Z"/>
+          </g>
+        </svg>
+      </span>
+    </a>
+    <div class="nav__links">
+      <a href="#model">Model</a>
+      <a href="#reach">Reach</a>
+      <a href="#rates">Rates</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav__right">
+      <a href="mailto:sales@bushwickdaily.com" class="btn btn--gold btn--sm">Book a call</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- mobile drawer -->
+<div class="drawer" id="drawer">
+  <button class="drawer__close" id="drawerClose" aria-label="Close menu">&times;</button>
+  <a href="#model">Model</a>
+  <a href="#reach">Reach</a>
+  <a href="#rates">Rates</a>
+  <a href="#contact">Contact</a>
+  <a href="mailto:sales@bushwickdaily.com" class="btn btn--gold">Book a call</a>
+</div>
+
+<main>
+
+<!-- ============ 01 — HERO ============ -->
+<section class="hero">
+  <div class="wrap hero__inner">
+    <div class="hero__copy reveal">
+      <span class="eyebrow">The Agency</span>
+      <h1>A local buy. A <em>citywide campaign.</em></h1>
+      <p class="hero__sub">Brooklyn New Media plans and runs your campaign on the back of Bushwick Daily, the newsroom New York actually reads.</p>
+      <div class="hero__actions">
+        <a href="mailto:sales@bushwickdaily.com" class="btn btn--gold">Book a call</a>
+        <a href="#rates" class="textlink">See the rates <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="ticker">
+        <div class="ticker__label">Direct campaigns run for</div>
+        <div class="ticker__row">
+          <span>Velázquez</span><span class="sep">·</span>
+          <span>NYC Mayor's Office</span><span class="sep">·</span>
+          <span>NYC DOT Vision Zero</span><span class="sep">·</span>
+          <span>NYC HRA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 — STANDFIRST / MANIFESTO ============ -->
+<section class="sec sec--rule">
+  <div class="wrap">
+    <div class="kicker reveal">
+      <span class="kicker__num">02</span>
+      <span class="kicker__label">From the Publisher</span>
+      <span class="kicker__rule" aria-hidden="true"></span>
+    </div>
+    <div class="standfirst reveal">
+      <p class="lede">Since 2008, Bushwick Daily has been the paper North Brooklyn actually reads. Brooklyn New Media is the agency that runs your campaign on it, then scales it across the city.</p>
+      <p class="lede">We plan and run the whole campaign across three engines: <em>Core</em>, <em>Amplify</em>, and <em>Boost</em>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 — THE REACH ============ -->
+<section class="sec sec--rule" id="reach">
+  <div class="wrap">
+    <div class="kicker reveal">
+      <span class="kicker__num">03</span>
+      <span class="kicker__label">The Reach</span>
+      <span class="kicker__rule" aria-hidden="true"></span>
+    </div>
+    <h2 class="sec-title reveal">The owned core.</h2>
+    <div class="reach__grid reveal" style="margin-top:48px;">
+      <div class="reach__cell">
+        <div class="reach__num">100,000<span class="plus">+</span></div>
+        <div class="reach__label">Readers / month</div>
+        <div class="reach__sub">June 2026 <span class="sep">·</span> 106,773 pageviews <span class="sep">·</span> 95,587 readers</div>
+      </div>
+      <div class="reach__cell">
+        <div class="reach__num">440,000<span class="plus">+</span></div>
+        <div class="reach__label">Monthly Instagram impressions</div>
+        <div class="reach__sub">June 2026 <span class="sep">·</span> trusted local feed</div>
+      </div>
+      <div class="reach__cell">
+        <div class="reach__num">~50,000</div>
+        <div class="reach__label">Newsletter reach</div>
+        <div class="reach__sub">Twice weekly <span class="sep">·</span> 36,000 subscribers</div>
+      </div>
+    </div>
+    <div class="reach__quality reveal">
+      <span><b>72.5%</b> young, engaged, politically + culturally active New Yorkers</span>
+      <span class="sep">·</span>
+      <span><b>~83%</b> NY-based</span>
+      <span class="sep">·</span>
+      <span><b>NPS 66</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 — THE MODEL ============ -->
+<section class="sec sec--rule" id="model">
+  <div class="wrap">
+    <div class="kicker reveal">
+      <span class="kicker__num">04</span>
+      <span class="kicker__label">The Model</span>
+      <span class="kicker__rule" aria-hidden="true"></span>
+    </div>
+    <h2 class="sec-title reveal">Three engines, <em>built to compound.</em></h2>
+    <p class="sec-lead reveal">Stacked, a neighborhood buy runs into the millions of impressions.</p>
+
+    <div class="engines reveal">
+      <article class="engine">
+        <div class="engine__index">Engine 01</div>
+        <h3 class="engine__name">Core</h3>
+        <div class="engine__kind">Owned · Premium</div>
+        <p class="engine__copy">The Bushwick Daily site, the twice-weekly newsletter, and Instagram. Trusted editorial reach, written and shot by a newsroom readers already follow.</p>
+      </article>
+      <article class="engine">
+        <span class="engine__op" aria-hidden="true">+</span>
+        <div class="engine__index">Engine 02</div>
+        <h3 class="engine__name">Amplify</h3>
+        <div class="engine__kind">Organic</div>
+        <p class="engine__copy">An influencer and creator network plus partner reshares that add <b>incremental impressions</b> organically, with no paid spend required.</p>
+      </article>
+      <article class="engine">
+        <span class="engine__op" aria-hidden="true">+</span>
+        <div class="engine__index">Engine 03</div>
+        <h3 class="engine__name">Boost</h3>
+        <div class="engine__kind">Optional · Paid</div>
+        <p class="engine__copy">Managed paid social across Meta, Instagram, TikTok, and X for added lift. Billed at <b>ad spend plus a 20% management fee</b>, spend kept on its own line.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 — TRACK RECORD / PROOF ============ -->
+<section class="sec sec--rule">
+  <div class="wrap">
+    <div class="kicker reveal">
+      <span class="kicker__num">05</span>
+      <span class="kicker__label">The Track Record</span>
+      <span class="kicker__rule" aria-hidden="true"></span>
+    </div>
+    <h2 class="sec-title reveal">Direct campaigns for <em>government and citywide buyers.</em></h2>
+
+    <div class="clips reveal" style="margin-top:46px;">
+      <div class="clip">
+        <div class="clip__tag">Federal</div>
+        <div class="clip__name">Congresswoman Velázquez</div>
+        <div class="clip__desc">Direct campaign</div>
+      </div>
+      <div class="clip">
+        <div class="clip__tag">Citywide</div>
+        <div class="clip__name">NYC Mayor's Office</div>
+        <div class="clip__desc">Direct campaign</div>
+      </div>
+      <div class="clip">
+        <div class="clip__tag">Public Safety</div>
+        <div class="clip__name">NYC DOT</div>
+        <div class="clip__desc">Vision Zero</div>
+      </div>
+      <div class="clip">
+        <div class="clip__tag">Public Service</div>
+        <div class="clip__name">NYC HRA</div>
+        <div class="clip__desc">Human Resources Administration</div>
+      </div>
+    </div>
+
+    <blockquote class="pullquote reveal">
+      <p>A billboard on these same Williamsburg&ndash;Bushwick blocks runs <b>$3,500 to $24,000 a month</b>. We deliver that same audience &mdash; with editorial trust &mdash; at digital rates.</p>
+      <cite>Brooklyn New Media · NYC rate context</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============ 06 — CAMPAIGN TIERS ============ -->
+<section class="sec sec--rule" id="rates">
+  <div class="wrap">
+    <div class="kicker reveal">
+      <span class="kicker__num">06</span>
+      <span class="kicker__label">Campaign Tiers</span>
+      <span class="kicker__rule" aria-hidden="true"></span>
+    </div>
+    <h2 class="sec-title reveal">Flat budgets, <em>campaign scale.</em></h2>
+    <p class="sec-lead reveal">Built for agencies, large advertisers, and political buys.</p>
+
+    <div class="tiers-wrap reveal" style="margin-top:46px;">
+      <table class="tiers">
+        <thead>
+          <tr>
+            <th scope="col">Tier</th>
+            <th scope="col" class="num">Investment</th>
+            <th scope="col" class="num">Projected impressions</th>
+            <th scope="col">Engines</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Tier"><span class="t-name">Neighborhood</span></td>
+            <td data-label="Investment" class="num"><span class="t-fig">$10,000</span></td>
+            <td data-label="Impressions" class="num"><span class="t-fig">~625,000</span></td>
+            <td data-label="Engines"><span class="t-engines">Core</span></td>
+          </tr>
+          <tr>
+            <td data-label="Tier"><span class="t-name">Borough</span></td>
+            <td data-label="Investment" class="num"><span class="t-fig">$20,000</span></td>
+            <td data-label="Impressions" class="num"><span class="t-fig">~1,250,000</span></td>
+            <td data-label="Engines"><span class="t-engines">Core</span></td>
+          </tr>
+          <tr>
+            <td data-label="Tier"><span class="t-name">Citywide</span></td>
+            <td data-label="Investment" class="num"><span class="t-fig">$30,000</span></td>
+            <td data-label="Impressions" class="num"><span class="t-fig">~2,000,000</span></td>
+            <td data-label="Engines"><span class="t-engines">Core (top of owned)</span></td>
+          </tr>
+          <tr class="rec">
+            <td data-label="Tier"><span class="t-name">Citywide + Network</span><span class="t-badge">Recommended</span></td>
+            <td data-label="Investment" class="num"><span class="t-fig">$50,000</span></td>
+            <td data-label="Impressions" class="num"><span class="t-fig">~3.5M+</span></td>
+            <td data-label="Engines"><span class="t-engines">Core + Network</span></td>
+          </tr>
+          <tr>
+            <td data-label="Tier"><span class="t-name">Metro</span></td>
+            <td data-label="Investment" class="num"><span class="t-fig">$75,000</span></td>
+            <td data-label="Impressions" class="num"><span class="t-fig">~6M+</span></td>
+            <td data-label="Engines"><span class="t-engines">Core + Network + light Boost</span></td>
+          </tr>
+          <tr>
+            <td data-label="Tier"><span class="t-name">Total Coverage</span></td>
+            <td data-label="Investment" class="num"><span class="t-fig">$100,000+</span></td>
+            <td data-label="Impressions" class="num"><span class="t-fig">8&ndash;12M+</span></td>
+            <td data-label="Engines"><span class="t-engines">Core + Network + managed Boost</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiers__note reveal">Each tier is a custom mix of sponsored content, newsletter, display, social, and influencer video &mdash; managed paid at the top. Boost billed at ad spend + 20%. Brand-lift measurement available.</p>
+  </div>
+</section>
+
+<!-- ============ 07 — RATE CARD À LA CARTE ============ -->
+<section class="sec sec--rule">
+  <div class="wrap">
+    <div class="kicker reveal">
+      <span class="kicker__num">07</span>
+      <span class="kicker__label">À la Carte</span>
+      <span class="kicker__rule" aria-hidden="true"></span>
+    </div>
+    <h2 class="sec-title reveal">The rate card.</h2>
+
+    <div class="tearsheet reveal" style="margin-top:44px;">
+
+      <div class="rate-group">
+        <div class="rate-rubric">Display — 100% SOV, 30-day</div>
+        <div class="rate-row"><span class="rate-name">Side / Post</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$900<span class="rate-unit">/mo</span></span></div>
+        <div class="rate-row"><span class="rate-name">Leaderboard</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$1,000<span class="rate-unit">/mo</span></span></div>
+        <div class="rate-row"><span class="rate-name">In-Article</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$1,200<span class="rate-unit">/mo</span></span></div>
+        <div class="rate-row"><span class="rate-name">Takeover</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$2,500<span class="rate-unit">/mo</span></span></div>
+      </div>
+
+      <div class="rate-group">
+        <div class="rate-rubric">Sponsored Content</div>
+        <div class="rate-row"><span class="rate-name">Sponsored Article</span><span class="rate-spec">written, shot, distributed</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$1,500</span></div>
+        <div class="rate-row"><span class="rate-name">Premium Editorial Feature</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$2,500</span></div>
+        <div class="rate-row"><span class="rate-name">3-Article Package</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$4,000</span></div>
+      </div>
+
+      <div class="rate-group">
+        <div class="rate-rubric">Email / Newsletter</div>
+        <div class="rate-row"><span class="rate-name">Newsletter featured</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$1,200</span></div>
+        <div class="rate-row"><span class="rate-name">Newsletter in-article</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$600</span></div>
+        <div class="rate-row"><span class="rate-name">Dedicated Email</span><span class="rate-spec">100% SOV</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$1,800</span></div>
+      </div>
+
+      <div class="rate-group">
+        <div class="rate-rubric">Social</div>
+        <div class="rate-row"><span class="rate-name">Instagram in-feed</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$1,000</span></div>
+        <div class="rate-row"><span class="rate-name">Story</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$600</span></div>
+        <div class="rate-row"><span class="rate-name">Reel</span><span class="rate-spec">:60 + cutdowns</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$2,000</span></div>
+        <div class="rate-row"><span class="rate-name">Facebook / X share</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$300</span></div>
+      </div>
+
+      <div class="rate-group">
+        <div class="rate-rubric">Events</div>
+        <div class="rate-row"><span class="rate-name">Supporter</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$1,000</span></div>
+        <div class="rate-row"><span class="rate-name">Friends</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$1,500</span></div>
+        <div class="rate-row"><span class="rate-name">Champion / Presenting</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$2,500+</span></div>
+      </div>
+
+      <div class="rate-group">
+        <div class="rate-rubric">Influencer Network</div>
+        <div class="rate-row"><span class="rate-name">Single micro-influencer video</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$1,500</span></div>
+        <div class="rate-row"><span class="rate-name">Creator post / story</span><span class="rate-spec">by reach / format</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">$300&ndash;$900</span></div>
+        <div class="rate-row"><span class="rate-name">Network Push</span><span class="rate-spec">min $10,000</span><span class="rate-dots" aria-hidden="true"></span><span class="rate-price">from $15<span class="rate-unit">/1K impr</span></span></div>
+      </div>
+
+      <p class="tearsheet__note">NYC / Williamsburg&ndash;Bushwick rates. 100% SOV where noted. Package and seasonal discounts available.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 08 — CLOSE / COLOPHON (solid gold) ============ -->
+<section class="close" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="close__eyebrow">The Colophon</div>
+      <h2>Let's run the campaign.</h2>
+      <p class="close__sub">Send us the goal and the flight. We come back with a media plan, usually within one business day.</p>
+      <div class="close__actions">
+        <a href="mailto:sales@bushwickdaily.com" class="btn btn--ink">Book a call</a>
+        <a href="tel:+18144643709" class="btn btn--outline-ink">(814) 464-3709</a>
+      </div>
+      <div class="colophon">
+        <div class="colophon__name">Alec Meeker, Publisher</div>
+        <div class="colophon__line">
+          <a href="mailto:alec@bushwickdaily.com">alec@bushwickdaily.com</a>
+          <span class="sep">·</span>
+          <a href="mailto:sales@bushwickdaily.com">sales@bushwickdaily.com</a>
+          <span class="sep">·</span>
+          <a href="tel:+18144643709">(814) 464-3709</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 — FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a href="#top" class="footer__bd" aria-label="Bushwick Daily — home">
+          <svg viewBox="0 0 443 65" role="img" aria-label="Bushwick Daily" focusable="false">
+            <g>
+              <path d="M15.56.58h14.77c4.66,0,8.12.36,10.37,1.09s3.88,2.2,4.88,4.41c1.01,2.21.99,5.78-.06,10.7-.71,3.33-1.72,5.64-3.04,6.96-1.32,1.31-3.59,2.32-6.81,3.02,3.26.77,5.3,2.06,6.14,3.85.84,1.79.86,4.54.07,8.25l-1.12,5.28c-.82,3.85-1.86,6.7-3.14,8.55-1.27,1.85-2.94,3.12-5.01,3.8s-6.08,1.02-12.03,1.02H3.46L15.56.58ZM28.29,10.32l-2.69,12.66c.64-.02,1.13-.04,1.48-.04,1.45,0,2.45-.36,3.01-1.07.55-.71,1.18-2.76,1.9-6.13.38-1.78.48-3.03.3-3.74s-.51-1.17-1-1.35c-.49-.19-1.49-.29-3.01-.32h.01ZM23.72,31.83l-3.39,15.93c2.1-.07,3.5-.4,4.2-.98.7-.59,1.29-2.03,1.78-4.32l1.13-5.31c.52-2.44.57-3.91.17-4.43-.41-.52-1.7-.81-3.89-.88h0Z"/>
+              <path d="M84.76,1.58l-8.09,38.04c-.92,4.31-1.7,7.34-2.35,9.09s-1.87,3.54-3.64,5.38-3.89,3.23-6.36,4.18c-2.46.95-5.23,1.42-8.3,1.42-3.4,0-6.28-.56-8.64-1.69s-4-2.59-4.9-4.39c-.91-1.8-1.26-3.71-1.07-5.71s.97-6.22,2.33-12.64L50.9,1.58h14.8l-9.07,42.68c-.53,2.48-.73,4.07-.61,4.76.12.69.59,1.04,1.41,1.04.94,0,1.62-.38,2.05-1.14s.95-2.56,1.55-5.4L69.95,1.58h14.81Z"/>
+              <path d="M114.18,18.81h-13.75l.9-4.22c.42-1.97.51-3.22.27-3.76-.24-.54-.77-.81-1.59-.81-.89,0-1.64.36-2.25,1.09s-1.07,1.83-1.39,3.31c-.4,1.9-.45,3.33-.14,4.29.29.96,1.43,2.12,3.44,3.48,5.76,3.91,9.22,7.12,10.4,9.63,1.18,2.51,1.17,6.55-.01,12.13-.86,4.06-1.97,7.04-3.33,8.96s-3.53,3.53-6.53,4.83c-3,1.3-6.3,1.95-9.91,1.95-3.96,0-7.18-.75-9.66-2.25s-3.91-3.41-4.28-5.73c-.37-2.32-.11-5.61.8-9.88l.79-3.73h13.75l-1.47,6.93c-.45,2.13-.55,3.5-.29,4.11s.88.91,1.86.91,1.8-.39,2.44-1.16,1.13-1.92,1.45-3.45c.71-3.35.72-5.54.03-6.57-.72-1.03-2.66-2.75-5.83-5.17-3.16-2.44-5.22-4.21-6.18-5.31s-1.63-2.62-2-4.57c-.37-1.95-.24-4.43.41-7.45.93-4.36,2.16-7.55,3.7-9.56,1.54-2.02,3.68-3.59,6.4-4.73,2.73-1.14,5.85-1.71,9.36-1.71,3.84,0,6.99.62,9.43,1.86,2.44,1.24,3.9,2.81,4.38,4.69.48,1.89.24,5.09-.73,9.62l-.48,2.25Z"/>
+              <path d="M154.75,1.58l-12.1,56.92h-14.8l5.08-23.91h-4.43l-5.08,23.91h-14.8L120.72,1.58h14.8l-4.33,20.36h4.43l4.33-20.36h14.8Z"/>
+              <path d="M214.41,1.58l-18.69,56.92h-18.48c.17-8.74.79-18.69,1.86-29.85-1.61,4.78-5.1,14.73-10.47,29.85h-18.37l5.47-56.92h14.38l-2.66,19.86-2.57,19.2c2.66-9.94,6.79-22.96,12.39-39.06h15.37c-.15,1.66-.94,7.92-2.38,18.77l-2.97,21.66c3.77-13.78,8.01-27.25,12.72-40.43h14.4Z"/>
+              <path d="M228.13,1.58l-12.1,56.92h-14.8L213.33,1.58h14.8Z"/>
+              <path d="M259.36,26.37h-14.8l2.1-9.89c.61-2.88.83-4.67.67-5.38s-.79-1.07-1.86-1.07c-1.22,0-2.08.43-2.6,1.3-.51.87-1.08,2.74-1.69,5.62l-5.62,26.44c-.59,2.77-.81,4.57-.66,5.41s.8,1.27,1.95,1.27,1.91-.42,2.43-1.27c.52-.85,1.11-2.83,1.78-5.96l1.52-7.15h14.8l-.47,2.22c-1.25,5.89-2.56,10.07-3.91,12.53-1.36,2.46-3.65,4.62-6.9,6.48-3.24,1.85-6.95,2.78-11.12,2.78s-7.74-.79-10.22-2.36-3.88-3.74-4.2-6.52.11-6.96,1.29-12.53l3.53-16.63c.87-4.1,1.67-7.18,2.38-9.23.72-2.05,1.97-4.03,3.77-5.92,1.8-1.9,4.05-3.39,6.75-4.48,2.7-1.09,5.66-1.63,8.87-1.63,4.36,0,7.78.84,10.26,2.53,2.48,1.69,3.89,3.79,4.25,6.3.36,2.52-.03,6.43-1.16,11.74l-1.15,5.41Z"/>
+              <path d="M301.22,1.58l-13.95,25.7,2.66,31.22h-15.29l-.81-24.4-5.19,24.4h-14.8l12.1-56.92h14.8l-4.7,22.11,11.29-22.11h13.89Z"/>
+              <path d="M307.27,1.58h11.07c7.15,0,11.91.33,14.29.98,2.38.66,4.07,1.73,5.06,3.23s1.46,3.17,1.4,5.01-.67,5.46-1.81,10.85l-4.24,19.93c-1.09,5.11-2.05,8.53-2.9,10.25s-1.97,3.07-3.37,4.04-3.02,1.65-4.86,2.04-4.53.58-8.07.58h-18.67l12.1-56.92ZM320,11.32l-7.96,37.44c2.13,0,3.54-.43,4.21-1.28.67-.86,1.41-3.18,2.22-6.98l4.7-22.11c.55-2.58.82-4.23.81-4.96,0-.73-.27-1.26-.78-1.6s-1.58-.51-3.2-.51Z"/>
+              <path d="M367.65,1.58l-3.63,56.92h-15.13l1.38-10.23h-5.29l-3.06,10.23h-15.3L346.26,1.58h21.39ZM352.02,38.18c.62-6.45,1.56-14.42,2.83-23.91-3.82,10.9-6.47,18.87-7.92,23.91h5.09Z"/>
+              <path d="M390.43,1.58l-12.1,56.92h-14.8l12.1-56.92h14.8Z"/>
+              <path d="M408.17,1.58l-9.68,45.53h9l-2.42,11.39h-23.8l12.1-56.92h14.8Z"/>
+              <path d="M442.61,1.58l-18.51,36.32-4.38,20.6h-13.71l4.38-20.6-2.69-36.32h13.6c-.24,11.11-.63,18.59-1.17,22.43,2.11-6.07,5.07-13.55,8.89-22.43h13.6Z"/>
+            </g>
+          </svg>
+        </a>
+        <div class="footer__bnm">Brooklyn New Media</div>
+        <div class="footer__tag">A media agency · Flagship: Bushwick Daily</div>
+        <p class="footer__blurb">Brooklyn New Media plans and runs campaigns on the back of Bushwick Daily, the hyperlocal North Brooklyn newsroom readers have trusted since 2008.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Campaign</h4>
+        <a href="#model">The Model</a>
+        <a href="#reach">The Reach</a>
+        <a href="#rates">Campaign Tiers</a>
+        <a href="#rates">Rate Card</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <a href="mailto:sales@bushwickdaily.com">sales@bushwickdaily.com</a>
+        <a href="mailto:alec@bushwickdaily.com">alec@bushwickdaily.com</a>
+        <a href="tel:+18144643709">(814) 464-3709</a>
+        <a href="https://bushwickdaily.com" target="_blank" rel="noopener">bushwickdaily.com</a>
+        <a href="https://www.instagram.com/bushwickdaily" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+
+    <div class="footer__bar">
+      <span>&copy; Brooklyn New Media LLC · Bushwick Daily, hyperlocal North Brooklyn since 2008 · New York, NY</span>
+      <span>A local buy. A citywide campaign.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1 — nav scrolled state (hairline warms to gold) */
+  var nav = document.getElementById('nav');
+  function onScroll(){ if(nav){ nav.classList.toggle('scrolled', window.scrollY > 12); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* 2 — mobile drawer */
+  var burger = document.getElementById('burger'),
+      drawer = document.getElementById('drawer'),
+      drawerClose = document.getElementById('drawerClose');
+  function openDrawer(){ drawer.classList.add('open'); document.body.style.overflow='hidden'; burger.setAttribute('aria-expanded','true'); }
+  function closeDrawer(){ drawer.classList.remove('open'); document.body.style.overflow=''; burger.setAttribute('aria-expanded','false'); }
+  if(burger){ burger.addEventListener('click', openDrawer); }
+  if(drawerClose){ drawerClose.addEventListener('click', closeDrawer); }
+  if(drawer){ drawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeDrawer); }); }
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeDrawer(); } });
+
+  /* progressive enhancement only past here */
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+
+  /* 3 — quiet reveal on scroll */
+  var revealIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); revealIO.unobserve(e.target); } });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ revealIO.observe(el); });
+
+  /* 4 — one-shot ledger total count-up (the only count-up on the page) */
+  var total = document.getElementById('ledgerTotal');
+  if(total && !reduce){
+    var to = parseInt(total.getAttribute('data-to'), 10) || 12;
+    var finalText = total.getAttribute('data-final');
+    var done = false;
+    total.textContent = '0M+';
+    var countIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting && !done){
+          done = true; countIO.unobserve(e.target);
+          var start = null, dur = 1400;
+          function step(ts){
+            if(start === null){ start = ts; }
+            var p = Math.min((ts - start) / dur, 1);
+            var eased = 1 - Math.pow(1 - p, 3); /* cubic ease-out */
+            total.textContent = Math.round(eased * to) + 'M+';
+            if(p < 1){ requestAnimationFrame(step); }
+            else { total.textContent = finalText; }
+          }
+          requestAnimationFrame(step);
+        }
+      });
+    }, {threshold:0.6});
+    countIO.observe(total);
+  }
+})();
+</script>
+</body>
+</html>
